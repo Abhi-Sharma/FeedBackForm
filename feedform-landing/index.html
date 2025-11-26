@@ -18,8 +18,7 @@
         <p class="eyebrow">We value your thoughts</p>
         <h1>Share feedback in seconds.</h1>
         <p class="lead">
-          Tell us what’s working, what’s not, or what you would love to see next. Your words help us
-          shape the product, and a teammate will follow up once your suggestion lands.
+          Tell us what’s working, what’s not, or what you would love to see next.
         </p>
       </section>
 
@@ -40,7 +39,7 @@
               id="message"
               name="message"
               rows="5"
-              placeholder="Share your idea, pain point, or kudos..."
+              placeholder="Share your idea..."
               required
             ></textarea>
 
@@ -54,6 +53,44 @@
     <footer class="footer">
       <p>© <span id="year"></span> FeedForm. Built with care.</p>
     </footer>
-    <script src="js/app.js" defer></script>
+
+    <!-- Firebase v8 SDK -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-firestore.js"></script>
+
+    <script>
+      const firebaseConfig = {
+        apiKey: "AIzaSyB1BDbfzyDjo_kcBnNmJ5zR078PsszSR40",
+        authDomain: "nosqldatabasedemo-96470.firebaseapp.com",
+        projectId: "nosqldatabasedemo-96470",
+        storageBucket: "nosqldatabasedemo-96470.firebasestorage.app",
+        messagingSenderId: "296540858144",
+        appId: "1:296540858144:web:1964d4152bcd5876261945",
+        measurementId: "G-67L51XQY7S"
+      };
+
+      firebase.initializeApp(firebaseConfig);
+      const db = firebase.firestore();
+
+      // Save Form
+      document.getElementById("feedbackForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+
+        let data = {
+          name: document.getElementById("name").value,
+          email: document.getElementById("email").value,
+          message: document.getElementById("message").value,
+          timestamp: new Date()
+        };
+
+        try {
+          await db.collection("feedback").add(data);
+          alert("Feedback submitted successfully!");
+          e.target.reset();
+        } catch (error) {
+          alert("Error: " + error.message);
+        }
+      });
+    </script>
   </body>
 </html>
